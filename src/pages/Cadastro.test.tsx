@@ -36,7 +36,7 @@ describe('Cadastro', () => {
     )
     await fill()
     expect(screen.getByText('Você já tem conta')).toBeInTheDocument()
-    expect(screen.getByText(/mesma do app Caixinha/)).toBeInTheDocument()
+    expect(screen.getByText(/já tem cadastro no Desafio do casal/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('link', { name: 'Entrar com esse e-mail' }))
     expect(screen.getByTestId('where').textContent).toBe(
       '/entrar?email=vi%40ex.com&next=%2Fconvite%2FABC234',

@@ -34,10 +34,7 @@ export default function Entrar() {
   }
 
   return (
-    <AuthLayout
-      title="Entrar"
-      subtitle="Continue o desafio de onde parou. Se você usa o app Caixinha, a conta é a mesma."
-    >
+    <AuthLayout title="Entrar" subtitle="Continue o desafio de onde parou.">
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <Field label="E-mail" htmlFor="email">
           <Input

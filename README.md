@@ -5,7 +5,7 @@ quadrinhos) e cada quadrinho vale o seu número em reais. Quando a pessoa guarda
 Com 200 quadrinhos, cada um guarda R$ 20.100 e o casal R$ 40.200.
 
 - React + Vite + TypeScript, Tailwind, React Query
-- Supabase (mesmo projeto do app de caixinhas, tabelas `desafio_*`), login por e-mail e senha
+- Supabase (projeto próprio `desafio-casal`, região São Paulo), login por e-mail e senha
 - Publicado na Vercel
 
 ## Rodar

@@ -1,5 +1,5 @@
 -- Desafio dos 200 quadrinhos para casal.
--- Fica no mesmo banco do app de caixinhas, com tabelas próprias (prefixo desafio_).
+-- Projeto próprio no Supabase (desafio-casal), separado do app de caixinhas.
 
 create table public.desafio_couples (
   id uuid primary key default gen_random_uuid(),

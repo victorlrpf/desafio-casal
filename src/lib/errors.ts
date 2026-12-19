@@ -25,7 +25,7 @@ export function errorMessage(error: unknown): string {
   return msg
 }
 
-/** O e-mail já tem conta (é o mesmo login do app de caixinhas) */
+/** O e-mail já tem conta */
 export function isAlreadyRegistered(error: unknown): boolean {
   if (!error || typeof error !== 'object') return false
   const e = error as { code?: unknown; message?: unknown }

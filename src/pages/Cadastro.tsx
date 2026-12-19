@@ -50,8 +50,8 @@ export default function Cadastro() {
         <div className="flex gap-3 rounded-xl bg-violet-50 p-3.5 text-sm text-violet-900">
           <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" />
           <p>
-            O e-mail <strong className="break-all">{existing}</strong> já tem cadastro. A conta é a
-            mesma do app Caixinha, então é só entrar com a mesma senha.
+            O e-mail <strong className="break-all">{existing}</strong> já tem cadastro no Desafio do
+            casal. É só entrar com a sua senha.
           </p>
         </div>
         <div className="mt-4 space-y-2">
