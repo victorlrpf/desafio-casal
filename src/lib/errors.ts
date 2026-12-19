@@ -24,3 +24,11 @@ export function errorMessage(error: unknown): string {
   if (/row-level security/i.test(msg)) return 'Você não tem permissão para fazer isso.'
   return msg
 }
+
+/** O e-mail já tem conta (é o mesmo login do app de caixinhas) */
+export function isAlreadyRegistered(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false
+  const e = error as { code?: unknown; message?: unknown }
+  if (e.code === 'user_already_exists' || e.code === 'email_exists') return true
+  return typeof e.message === 'string' && /already registered|already exists/i.test(e.message)
+}

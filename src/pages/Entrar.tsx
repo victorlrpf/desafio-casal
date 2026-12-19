@@ -10,7 +10,7 @@ export default function Entrar() {
   const location = useLocation()
   const next = safeNext(location.search)
   const qs = next !== '/' ? `?next=${encodeURIComponent(next)}` : ''
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(() => new URLSearchParams(location.search).get('email') ?? '')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<unknown>(null)
   const [fieldError, setFieldError] = useState<string | null>(null)
@@ -34,7 +34,10 @@ export default function Entrar() {
   }
 
   return (
-    <AuthLayout title="Entrar" subtitle="Continue o desafio de onde parou.">
+    <AuthLayout
+      title="Entrar"
+      subtitle="Continue o desafio de onde parou. Se você usa o app Caixinha, a conta é a mesma."
+    >
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <Field label="E-mail" htmlFor="email">
           <Input
@@ -51,6 +54,7 @@ export default function Entrar() {
             id="password"
             type="password"
             autoComplete="current-password"
+            autoFocus={!!email}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />

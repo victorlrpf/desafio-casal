@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { UserCheck } from 'lucide-react'
 import { AuthLayout } from '@/components/AuthLayout'
-import { Button, ErrorBox, Field, Input } from '@/components/ui'
+import { Button, ErrorBox, Field, Input, LinkButton } from '@/components/ui'
+import { isAlreadyRegistered } from '@/lib/errors'
 import { safeNext } from '@/components/RequireAuth'
 import { signUp } from '@/lib/api'
 import { validateSignUp, type SignUpErrors } from '@/lib/validation'
@@ -16,6 +18,7 @@ export default function Cadastro() {
   const [error, setError] = useState<unknown>(null)
   const [loading, setLoading] = useState(false)
   const [sentTo, setSentTo] = useState<string | null>(null)
+  const [existing, setExisting] = useState<string | null>(null)
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -32,10 +35,35 @@ export default function Cadastro() {
       if (needsConfirmation) setSentTo(form.email.trim())
       else navigate(next, { replace: true })
     } catch (err) {
-      setError(err)
+      if (isAlreadyRegistered(err)) setExisting(form.email.trim())
+      else setError(err)
     } finally {
       setLoading(false)
     }
+  }
+
+  if (existing) {
+    const params = new URLSearchParams({ email: existing })
+    if (next !== '/') params.set('next', next)
+    return (
+      <AuthLayout title="Você já tem conta">
+        <div className="flex gap-3 rounded-xl bg-violet-50 p-3.5 text-sm text-violet-900">
+          <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" />
+          <p>
+            O e-mail <strong className="break-all">{existing}</strong> já tem cadastro. A conta é a
+            mesma do app Caixinha, então é só entrar com a mesma senha.
+          </p>
+        </div>
+        <div className="mt-4 space-y-2">
+          <LinkButton to={`/entrar?${params.toString()}`} full>
+            Entrar com esse e-mail
+          </LinkButton>
+          <Button variant="ghost" full onClick={() => setExisting(null)}>
+            Usar outro e-mail
+          </Button>
+        </div>
+      </AuthLayout>
+    )
   }
 
   if (sentTo) {
