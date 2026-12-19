@@ -24,3 +24,8 @@ As migrations estão em `supabase/migrations`. Regras principais:
 - Quem cria o desafio recebe um código de convite; o outro entra pelo código.
 - Os dois veem as duas grades, mas cada um só marca e desmarca a própria.
 - O tamanho pode aumentar a qualquer momento; só diminui se nenhum quadrinho marcado ficar de fora.
+
+## Publicação
+
+Projeto `desafio-casal` na Vercel, ligado a este repositório: cada push na `main` publica o site.
+As variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` ficam no projeto da Vercel.
